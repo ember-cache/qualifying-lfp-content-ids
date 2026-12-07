@@ -1,0 +1,57 @@
+# The complete declarative description of this cache.
+#
+# One file, read by both the shared orchestration and this cache's own update code, so the two
+# cannot disagree. It replaces what used to be spread across `code/update_pipeline.sh`, the update
+# workflow, `dataset_description.json`, and the constants at the top of `code/update.py`.
+
+[cache]
+name = "qualifying-lfp-content-ids"
+
+# This cache describes the EMBER archive rather than DANDI. EMBER runs the DANDI archive software
+# with its own bucket and API, so this one key points the shared S3 and API helpers at those and
+# derives the image, this repository and every input from the `ember-cache` organization.
+archive = "ember"
+
+# Two files, written together by every run:
+#
+#   qualifying_lfp_content_ids  the cache itself, one boolean per assessed content ID
+#   error_ids                   the content IDs whose assessment failed, so a later run does not
+#                               spend the same expensive stream failing the same way
+outputs = [
+    "qualifying_lfp_content_ids.jsonl",
+    "error_ids.jsonl",
+]
+
+# Which files open and pass the NWB Inspector. Only those are streamed, so this cache never spends
+# a round trip on an asset already known to fail.
+[[inputs]]
+name = "content-id-to-valid-nwb-file"
+
+# Each content ID's Dandiset and path. The file is streamed by its content ID, so the path only says
+# whether it is an HDF5 blob or a Zarr store, and names the asset in an error log.
+#
+# Declared directly rather than reached for inside the other input's own `sourcedata/`. It was
+# only ever readable there because `content-id-to-valid-nwb-file` happens to depend on it, which
+# meant this cache's provenance pinned it by accident rather than on purpose.
+[[inputs]]
+name = "content-id-to-nwb-file"
+
+# Streaming every ElectricalSeries of a session is heavy, so a run advances the backlog by a
+# bounded batch. The workflow and the shell script each carried their own copy of this number; it
+# is declared once here.
+#
+# Sized from this cache's own update logs, slow items included: resampling 7,741 timed items puts a
+# run of 6000 at about 205 minutes typically and 219 at the 99th percentile, inside the job's
+# 330-minute timeout with margin. The margin matters, because a run that times out publishes nothing
+# it did.
+[operations.update]
+limit = 6000
+# A testing run opens each session's NWB file remotely, so two is enough to exercise the
+# whole path -- resolve, open, inspect the acquisition series -- without a slow smoke test.
+testing_limit = 2
+
+# The published branches describe this repository as a BIDS study dataset, through a
+# `dataset_description.json` with `DatasetType: "study"`. The pipeline renders that file from this
+# section at the start of every run, so the repository no longer carries it by hand.
+[description]
+authors = ["Cody Baker"]
