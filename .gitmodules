@@ -2,3 +2,8 @@
 	path = sourcedata/content-id-to-valid-nwb-file
 	url = https://github.com/ember-cache/content-id-to-valid-nwb-file.git
 	datalad-url = https://github.com/ember-cache/content-id-to-valid-nwb-file.git
+	branch = derivatives
+[submodule "sourcedata/content-id-to-nwb-file"]
+	path = sourcedata/content-id-to-nwb-file
+	url = https://github.com/ember-cache/content-id-to-nwb-file.git
+	datalad-url = https://github.com/ember-cache/content-id-to-nwb-file.git
