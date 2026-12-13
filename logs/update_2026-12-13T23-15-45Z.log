@@ -1,0 +1,11 @@
+2026-12-13T23:15:45Z INFO Logging to /tmp/logs/update_2026-12-13T23-15-45Z.log.
+2026-12-13T23:15:45Z INFO Update qualifying-lfp-content-ids (base directory /tmp).
+2026-12-13T23:15:46Z INFO Processing 5 items (4794 already recorded).
+2026-12-13T23:15:50Z INFO [1/5] 0eb610fd-49b8-4b6e-937f-176d6be754cb: qualifies; 3.5 s; peak memory 110 MiB.
+2026-12-13T23:15:54Z INFO [2/5] 308ed122-c372-4b6a-9c7d-dee5eadf136d: qualifies; 4.4 s; peak memory 110 MiB.
+2026-12-13T23:15:58Z INFO [3/5] 998735a2-11f3-4504-9b2b-8f5808868afc: qualifies; 3.8 s; peak memory 110 MiB.
+2026-12-13T23:16:02Z INFO [4/5] c41eeb89-e8e3-4b7c-b2e3-860fa5e80d37: qualifies; 3.9 s; peak memory 110 MiB.
+2026-12-13T23:16:06Z INFO [5/5] edcbf87f-0dfa-4922-b9cb-9bc8bc426786: qualifies; 3.8 s; peak memory 110 MiB.
+2026-12-13T23:16:06Z INFO Wrote 4799 records to /tmp/derivatives/qualifying_lfp_content_ids.zarr (5 new, 0 failed) in 0.3 min (peak memory 132 MiB).
+2026-12-13T23:16:06Z INFO Batch summary: considered=5 new=5 failed=0 left=0 stopped=none
+2026-12-13T23:16:06Z INFO Progress: 4,799 of 4,799 candidates recorded (100.0%).
