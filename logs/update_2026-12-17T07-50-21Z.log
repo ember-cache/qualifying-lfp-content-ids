@@ -1,0 +1,6 @@
+2026-12-17T07:50:21Z INFO Logging to /tmp/logs/update_2026-12-17T07-50-21Z.log.
+2026-12-17T07:50:21Z INFO Update qualifying-lfp-content-ids (base directory /tmp).
+2026-12-17T07:50:22Z INFO Processing 0 items (4821 already recorded).
+2026-12-17T07:50:22Z INFO Wrote 4821 records to /tmp/derivatives/qualifying_lfp_content_ids.zarr (0 new, 0 failed) in 0.0 min (peak memory 110 MiB).
+2026-12-17T07:50:22Z INFO Batch summary: considered=0 new=0 failed=0 left=0 stopped=none
+2026-12-17T07:50:22Z INFO Progress: 4,821 of 4,821 candidates recorded (100.0%).
